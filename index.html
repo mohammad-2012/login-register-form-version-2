@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Step Registration Form</title>
+    <!-- Links -->
+    <link rel="stylesheet" href="./main.css" />
+    <link rel="stylesheet" href="./assets/fontawesome/css/all.min.css" />
+  </head>
+  <body>
+    <div class="background-animation"></div>
+
+    <main id="container">
+      <!-- Progress Steps -->
+      <div class="progress-container">
+        <div class="progress-header">
+          <h1><i class="fas fa-user-plus"></i> Account Setup</h1>
+          <p class="progress-subtitle">
+            Complete your registration in 4 simple steps
+          </p>
+        </div>
+
+        <div class="progress-steps">
+          <div class="step-indicator">
+            <button data-index="1" class="step-btn step-one-btn active">
+              <div class="step-circle">1</div>
+              <span class="step-label">Personal Info</span>
+            </button>
+            <div class="step-connector active"></div>
+
+            <button data-index="2" class="step-btn step-two-btn">
+              <div class="step-circle">2</div>
+              <span class="step-label">Account Info</span>
+            </button>
+            <div class="step-connector"></div>
+
+            <button data-index="3" class="step-btn step-three-btn">
+              <div class="step-circle">3</div>
+              <span class="step-label">Contact Info</span>
+            </button>
+            <div class="step-connector"></div>
+
+            <button data-index="4" class="step-btn step-four-btn">
+              <div class="step-circle">4</div>
+              <span class="step-label">Location Info</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Steps -->
+      <div class="form-content">
+        <!-- Step 1: Personal Information -->
+        <div class="form-step step-one-container active">
+          <div class="step-header">
+            <h2><i class="fas fa-user-circle"></i> Personal Information</h2>
+            <p class="step-description">Tell us a little about yourself</p>
+          </div>
+
+          <form class="form first-form">
+            <div class="input-group">
+              <div class="input-field">
+                <i class="fas fa-user input-icon"></i>
+                <input
+                  type="text"
+                  class="form-input name-input"
+                  placeholder="First Name"
+                />
+                <div class="input-focus-border"></div>
+              </div>
+              <span class="input-alert" id="first-name-alert">
+                <i class="fas fa-exclamation-circle"></i> Please enter your
+                first name
+              </span>
+            </div>
+
+            <div class="input-group">
+              <div class="input-field">
+                <i class="fas fa-users input-icon"></i>
+                <input
+                  type="text"
+                  class="form-input last-name-input"
+                  placeholder="Last Name"
+                />
+                <div class="input-focus-border"></div>
+              </div>
+              <span class="input-alert" id="last-name-alert">
+                <i class="fas fa-exclamation-circle"></i> Last name must be at
+                least 3 characters
+              </span>
+            </div>
+          </form>
+
+          <div class="step-footer">
+            <p class="step-hint">
+              <i class="fas fa-lightbulb"></i> Use your legal name as it appears
+              on official documents
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2: Account Information -->
+        <div class="form-step step-two-container">
+          <div class="step-header">
+            <h2><i class="fas fa-lock"></i> Account Security</h2>
+            <p class="step-description">Create secure login credentials</p>
+          </div>
+
+          <form class="form second-form">
+            <div class="input-group">
+              <div class="input-field">
+                <i class="fas fa-envelope input-icon"></i>
+                <input
+                  type="email"
+                  class="form-input email-input"
+                  placeholder="Email Address"
+                />
+                <div class="input-focus-border"></div>
+              </div>
+              <span class="input-alert" id="email-alert">
+                <i class="fas fa-exclamation-circle"></i> Please enter a valid
+                email address
+              </span>
+            </div>
+
+            <div class="input-group">
+              <div class="input-field">
+                <i class="fas fa-key input-icon"></i>
+                <input
+                  type="password"
+                  class="form-input password-input"
+                  placeholder="Create Password"
+                />
+                <div class="input-focus-border"></div>
+                <span class="eye-btn">
+                  <i class="fas fa-eye"></i>
+                </span>
+              </div>
+              <span class="input-alert" id="password-alert">
+                <i class="fas fa-exclamation-circle"></i> Password must be at
+                least 6 characters
+              </span>
+              <div class="password-strength">
+                <div class="strength-bar"></div>
+                <span class="strength-text">Password strength</span>
+              </div>
+            </div>
+          </form>
+
+          <div class="step-footer">
+            <p class="step-hint">
+              <i class="fas fa-lightbulb"></i> Use a strong password with mix of
+              letters, numbers, and symbols
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3: Contact Information -->
+        <div class="form-step step-three-container">
+          <div class="step-header">
+            <h2><i class="fas fa-phone"></i> Contact Details</h2>
+            <p class="step-description">
+              We'll use this to verify your account
+            </p>
+          </div>
+
+          <form class="form third-form">
+            <div class="input-group">
+              <div class="input-field">
+                <i class="fas fa-mobile-alt input-icon"></i>
+                <input
+                  type="tel"
+                  class="form-input mobile-number-input"
+                  placeholder="Mobile Number"
+                />
+                <div class="input-focus-border"></div>
+              </div>
+              <span class="input-alert" id="mobile-number-input-alert">
+                <i class="fas fa-exclamation-circle"></i> Please enter 11-digit
+                mobile number
+              </span>
+            </div>
+          </form>
+
+          <div class="step-footer">
+            <p class="step-hint">
+              <i class="fas fa-lightbulb"></i> We'll send a verification code to
+              this number
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4: Location Information -->
+        <div class="form-step step-four-container">
+          <div class="step-header">
+            <h2><i class="fas fa-map-marker-alt"></i> Location Details</h2>
+            <p class="step-description">
+              For delivery and verification purposes
+            </p>
+          </div>
+
+          <form class="form fourth-form">
+            <div class="input-group">
+              <div class="input-field">
+                <i class="fas fa-mail-bulk input-icon"></i>
+                <input
+                  type="text"
+                  class="form-input postal-code-input"
+                  placeholder="Postal Code"
+                />
+                <div class="input-focus-border"></div>
+              </div>
+              <span class="input-alert" id="postal-code-input-alert">
+                <i class="fas fa-exclamation-circle"></i> Please enter 10-digit
+                postal code
+              </span>
+            </div>
+          </form>
+
+          <div class="step-footer">
+            <p class="step-hint">
+              <i class="fas fa-lightbulb"></i> Your postal code helps us provide
+              location-based services
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Button -->
+      <div class="navigation">
+        <button id="next-btn" class="next-btn">
+          <span class="btn-text">Continue</span>
+          <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+          <div class="btn-shine"></div>
+        </button>
+
+        <div class="progress-text">
+          <span class="current-step">Step 1</span> of
+          <span class="total-steps">4</span>
+        </div>
+      </div>
+
+      <!-- Success Message (Initially Hidden) -->
+      <div class="success-message">
+        <div class="success-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Registration Complete!</h3>
+        <p>Your account has been created successfully</p>
+        <button class="reset-btn">
+          <i class="fas fa-redo"></i> Create Another Account
+        </button>
+      </div>
+    </main>
+
+    <!-- Script -->
+    <script src="./main.js"></script>
+  </body>
+</html>

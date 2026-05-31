@@ -1,0 +1,745 @@
+/* ==============================
+   GLOBAL RESET & BASIC SETTINGS
+============================== */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ==============================
+   BODY & BACKGROUND
+============================== */
+body {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0b2545 0%, #134074 50%, #13315c 100%);
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.background-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+      circle at 20% 50%,
+      rgba(19, 64, 116, 0.15) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(0, 255, 213, 0.1) 0%,
+      transparent 40%
+    );
+  z-index: -1;
+  animation: backgroundFloat 25s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-20px, -20px) scale(1.05);
+  }
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+#container {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 15px 40px rgba(13, 48, 92, 0.2), 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+  animation: containerAppear 0.6s ease-out;
+}
+
+@keyframes containerAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00ffd5, #134074, #00ffd5);
+  animation: borderShimmer 4s linear infinite;
+}
+
+@keyframes borderShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ==============================
+   PROGRESS CONTAINER
+============================== */
+.progress-container {
+  margin-bottom: 30px;
+}
+
+.progress-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.progress-header h1 {
+  font-size: 1.8rem;
+  color: #0b2545;
+  margin-bottom: 6px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.progress-header h1 i {
+  color: #00ffd5;
+  animation: iconPulse 3s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.progress-subtitle {
+  color: #666;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ==============================
+   PROGRESS STEPS
+============================== */
+.progress-steps {
+  padding: 0 5px;
+}
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.step-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.step-btn:hover:not(.active) .step-circle {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(19, 64, 116, 0.2);
+}
+
+.step-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
+  border: 2px solid #ccdbfd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #8a9bc1;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-circle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #00ffd5 0%, #134074 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.step-btn.active .step-circle {
+  color: #0b2545 !important;
+  border-color: transparent;
+  box-shadow: 0 8px 25px rgba(0, 255, 213, 0.3);
+}
+
+.step-btn.active .step-circle::before {
+  opacity: 1;
+}
+
+.step-btn.done .step-circle {
+  background: linear-gradient(135deg, #00ffd5 0%, #00ac8f 100%);
+  color: white !important;
+  border-color: transparent;
+}
+
+.step-label {
+  font-size: 0.8rem;
+  color: #8a9bc1;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.step-btn.active .step-label {
+  color: #0b2545;
+  font-weight: 700;
+}
+
+.step-connector {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, #dde4ff 0%, #eef1ff 100%);
+  margin: 0 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-connector.active {
+  background: linear-gradient(90deg, #00ffd5 0%, #134074 100%);
+}
+
+/* ==============================
+   FORM CONTENT
+============================== */
+.form-content {
+  margin: 25px 0;
+  position: relative;
+  min-height: 200px;
+}
+
+.form-step {
+  display: none;
+  animation: stepFadeIn 0.4s ease-out;
+}
+
+.form-step.active {
+  display: block;
+}
+
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.step-header {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.step-header h2 {
+  font-size: 1.5rem;
+  color: #0b2545;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.step-header h2 i {
+  color: #00ffd5;
+}
+
+.step-description {
+  color: #666;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ==============================
+   FORM INPUTS
+============================== */
+.input-field {
+  position: relative;
+  margin-bottom: 8px; /* فقط برای فاصله بین input و آلرت */
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a9bc1;
+  font-size: 1rem;
+  transition: all 0.3s;
+  z-index: 1;
+}
+
+.form-input {
+  width: 100%;
+  padding: 15px 16px 15px 45px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0b2545;
+  background: rgba(238, 241, 255, 0.8);
+  border: 2px solid #ccdbfd;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(13, 48, 92, 0.06),
+    inset 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+.form-input::placeholder {
+  color: #8a9bc1;
+  font-weight: 500;
+}
+
+.form-input:focus {
+  background: white;
+  border-color: #00ffd5;
+  box-shadow: 0 8px 25px rgba(0, 255, 213, 0.15),
+    0 3px 15px rgba(13, 48, 92, 0.08);
+  transform: translateY(-1px);
+}
+
+.form-input:focus ~ .input-icon {
+  color: #00ffd5;
+}
+
+.form-input.wrong-input {
+  border-color: #ff4757;
+  background: rgba(255, 71, 87, 0.05);
+  animation: shake 0.4s ease-in-out;
+}
+
+.form-input.wrong-input ~ .input-icon {
+  color: #ff4757;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* ==============================
+   INPUT ALERTS - کاملاً آپدیت شده
+============================== */
+.input-alert {
+  display: none;  
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  padding: 8px 10px;
+  margin-top: 4px;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  background: rgba(255, 71, 87, 0.08);
+  color: #ff4757;
+  font-weight: 500;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.input-alert i {
+  font-size: 0.85rem;
+}
+
+/* کلاس‌های مختلف برای نمایش آلرت‌ها */
+.input-alert.wrong-text-alert {
+  display: flex;
+  height: auto;
+  opacity: 1;
+  margin-top: 8px;
+  animation: alertSlideDown 0.3s ease-out;
+}
+
+.input-alert.text-correct {
+  display: flex;
+  height: auto;
+  opacity: 1;
+  margin-top: 8px;
+  background: rgba(46, 204, 113, 0.08);
+  color: #2ecc71;
+  animation: alertSlideDown 0.3s ease-out;
+}
+
+/* انیمیشن برای نمایش آلرت */
+@keyframes alertSlideDown {
+  from {
+    height: 0;
+    opacity: 0;
+    margin-top: 0;
+  }
+  to {
+    height: auto;
+    opacity: 1;
+    margin-top: 8px;
+  }
+}
+
+/* ==============================
+   PASSWORD FIELD
+============================== */
+.password-box-inner {
+  position: relative;
+  margin-bottom: 8px; /* فاصله از آلرت */
+}
+
+.eye-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a9bc1;
+  cursor: pointer;
+  padding: 8px;
+  transition: all 0.3s;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-btn:hover {
+  color: #00ffd5;
+  background: rgba(0, 255, 213, 0.08);
+}
+
+.eye-btn i {
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.password-strength {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(90deg, #ff4757 0%, #ffa502 50%, #2ecc71 100%);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.strength-bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #eef1ff;
+  transition: width 0.3s;
+}
+
+.strength-text {
+  font-size: 0.8rem;
+  color: #8a9bc1;
+  font-weight: 500;
+  min-width: 110px;
+}
+
+/* ==============================
+   STEP FOOTER
+============================== */
+.step-footer {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.step-hint {
+  color: #8a9bc1;
+  font-size: 0.9rem;
+  padding: 12px 16px;
+  background: rgba(240, 244, 255, 0.5);
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-hint i {
+  color: #00ffd5;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+.navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.next-btn {
+  position: relative;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #00ffd5 0%, #134074 100%);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 255, 213, 0.25),
+    0 3px 15px rgba(19, 64, 116, 0.15);
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 255, 213, 0.35),
+    0 5px 20px rgba(19, 64, 116, 0.2);
+}
+
+.next-btn:hover .btn-icon {
+  transform: translateX(4px);
+}
+
+.btn-text {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-icon {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s;
+}
+
+.progress-text {
+  color: #8a9bc1;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.current-step {
+  color: #0b2545;
+  font-weight: 700;
+}
+
+/* ==============================
+   SUCCESS MESSAGE
+============================== */
+.success-message {
+  display: none;
+  text-align: center;
+  padding:15px;
+}
+
+.success-message.active {
+  display: block;
+  animation: successAppear 0.6s ease-out;
+}
+
+@keyframes successAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: #00ffd5;
+  margin-bottom: 16px;
+}
+
+.success-message h3 {
+  font-size: 1.8rem;
+  color: #0b2545;
+  margin-bottom: 8px;
+}
+
+.success-message p {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.reset-btn {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
+  color: #0b2545;
+  border: 2px solid #ccdbfd;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s;
+}
+
+.reset-btn:hover {
+  background: linear-gradient(135deg, #eef1ff 0%, #dde4ff 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(13, 48, 92, 0.12);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+@media (max-width: 768px) {
+  #container {
+    padding: 25px 20px;
+    margin: 15px;
+    max-width: 95%;
+  }
+
+  .step-indicator {
+    gap: 15px;
+  }
+
+  .step-circle {
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+  }
+
+  .step-label {
+    font-size: 0.75rem;
+  }
+
+  .step-connector {
+    margin: 0 5px;
+  }
+
+  .progress-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .step-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .input-alert {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+
+  #container {
+    padding: 20px 15px;
+  }
+
+  .form-input {
+    padding: 14px 14px 14px 42px;
+    font-size: 0.9rem;
+  }
+
+  .input-icon {
+    left: 14px;
+    font-size: 0.95rem;
+  }
+
+  .next-btn {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .success-icon {
+    font-size: 3.5rem;
+  }
+
+  .success-message h3 {
+    font-size: 1.6rem;
+  }
+}
+
+/* برای موبایل های خیلی کوچک */
+@media (max-width: 360px) {
+  .step-circle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .step-label {
+    font-size: 0.7rem;
+  }
+
+  .progress-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .input-alert {
+    font-size: 0.75rem;
+    padding: 6px 8px;
+  }
+}
